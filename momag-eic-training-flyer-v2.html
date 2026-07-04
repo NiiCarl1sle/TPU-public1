@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MoMAG × EIC – Agent Training July 2026</title>
+
+  <!--
+    FONT NOTE: Kawak Regular is a custom font.
+    To activate it, host the font file and update the src URL below.
+    Currently falls back to Georgia → serif.
+  -->
+  <style>
+    @font-face {
+      font-family: 'Kawak';
+      src: url('kawak-regular.woff2') format('woff2'),
+           url('kawak-regular.woff') format('woff'),
+           url('kawak-regular.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /*
+      COLOUR PALETTE
+      MoMAG logo  → deep black-navy (#0E1527), red accent (#C0272D)
+      EIC brand   → corporate blue (#1d56db), white
+      Bridge tone → warm off-white (#F7F4EF), mid-grey (#6B6B7B)
+    */
+    :root {
+      --momag-red:   #C0272D;
+      --eic-blue:    #1d56db;
+      --deep-navy:   #0E1527;
+      --white:       #FFFFFF;
+      --off-white:   #F7F4EF;
+      --light-grey:  #EDEAE3;
+      --text-dark:   #0E1527;
+      --text-mid:    #4A4A60;
+      --display-font: 'Kawak', Georgia, 'Times New Roman', serif;
+      --body-font:    'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    body {
+      font-family: var(--body-font);
+      background: #c8c2b8;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 16px;
+    }
+
+    .flyer {
+      width: 620px;
+      background: var(--white);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 12px 48px rgba(0,0,0,0.25);
+    }
+
+    /* ── TOP STRIPE: MoMAG red → EIC blue ── */
+    .top-bar {
+      height: 7px;
+      background: linear-gradient(90deg, var(--momag-red) 0%, var(--eic-blue) 100%);
+    }
+
+    /* ── LOGOS ── */
+    .logos {
+      background: var(--white);
+      padding: 22px 36px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--light-grey);
+    }
+
+    .logo-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .logo-slot img {
+      height: 58px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .logo-tagline {
+      font-size: 9px;
+      font-style: italic;
+      color: var(--text-mid);
+      text-align: center;
+      letter-spacing: 0.03em;
+    }
+
+    .logo-divider {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--light-grey);
+      line-height: 1;
+      padding-bottom: 18px; /* align with logo, above tagline */
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--deep-navy);
+      padding: 38px 40px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle red glow top-right — nods to MoMAG brand */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(192,39,45,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Subtle blue glow bottom-left — nods to EIC brand */
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -50px; left: -40px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(29,86,219,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+
+    .hero-headline {
+      font-family: var(--display-font);
+      font-size: 40px;
+      font-weight: normal;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .hero-headline em {
+      font-style: normal;
+      color: var(--eic-blue);
+    }
+
+    /* ── BENEFITS ── */
+    .benefits {
+      background: var(--off-white);
+      padding: 26px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .benefit {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .benefit-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+    .benefit:nth-child(1) .benefit-dot { background: var(--momag-red); }
+    .benefit:nth-child(2) .benefit-dot { background: var(--eic-blue); }
+    .benefit:nth-child(3) .benefit-dot { background: var(--deep-navy); }
+
+    .benefit-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.4;
+    }
+
+    .benefit-text span {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--text-mid);
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+
+    /* ── EVENT STRIP ── */
+    .event-strip {
+      background: var(--eic-blue);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .event-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .event-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .event-value {
+      font-family: var(--display-font);
+      font-size: 15px;
+      font-weight: normal;
+      color: var(--white);
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .event-sep {
+      width: 1px;
+      height: 36px;
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* ── CTA ── */
+    .cta {
+      background: var(--white);
+      padding: 26px 40px 28px;
+      text-align: center;
+      border-top: 3px solid var(--momag-red);
+    }
+
+    .cta-heading {
+      font-family: var(--display-font);
+      font-size: 17px;
+      font-weight: normal;
+      color: var(--deep-navy);
+      margin-bottom: 6px;
+    }
+
+    .cta-sub {
+      font-size: 13px;
+      color: var(--text-mid);
+      margin-bottom: 18px;
+      line-height: 1.55;
+    }
+
+    /* EDIT: replace href with your actual Google Form URL */
+    .cta-btn {
+      display: inline-block;
+      background: var(--eic-blue);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 12px 30px;
+      border-radius: 3px;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .cta-note {
+      margin-top: 12px;
+      font-size: 11px;
+      color: #bbb;
+      font-style: italic;
+    }
+
+    /* ── BOTTOM STRIPE: mirrors top, reversed ── */
+    .bottom-bar {
+      height: 5px;
+      background: linear-gradient(90deg, var(--eic-blue) 0%, var(--momag-red) 100%);
+    }
+
+    @media (max-width: 660px) {
+      .flyer { width: 100%; }
+      .hero-headline { font-size: 30px; }
+      .event-strip { flex-wrap: wrap; gap: 14px; padding: 18px 24px; }
+      .event-sep { display: none; }
+      .logos { padding: 16px 20px; }
+      .hero, .benefits, .cta { padding-left: 24px; padding-right: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="flyer">
+
+  <div class="top-bar"></div>
+
+  <!-- LOGOS -->
+  <div class="logos">
+    <div class="logo-slot">
+      <!-- MoMAG logo inserted from base64 -->
+      <img
+        src="data:image/jpeg;base64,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"
+        alt="MoMAG Logo"
+      />
+      <p class="logo-tagline">MoMAG! Unity is Strength!</p>
+    </div>
+
+    <div class="logo-divider">×</div>
+
+    <div class="logo-slot">
+      <!-- EIC logo from URL -->
+      <img
+        src="https://scinsurance.my.enterprisegroup.net.gh/assets/Uploads/enterprise-insurance__ScaleWidthWzQwMF0.png"
+        alt="Enterprise Insurance Logo"
+      />
+      <p class="logo-tagline">Enterprise! Your Advantage</p>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="hero-kicker">Free Training · MoMAG Agents Only</p>
+    <h1 class="hero-headline">
+      Sell Insurance.<br/>
+      Earn More.<br/>
+      <em>It's That Simple.</em>
+    </h1>
+  </div>
+
+  <!-- BENEFITS -->
+  <div class="benefits">
+    <div class="benefit">
+      <div class="benefit-dot"></div>
+      <div class="benefit-text">
+        Add a new income stream
+        <span>Earn commissions on every insurance policy you sell — on top of your MoMo business.</span>
+      </div>
+    </div>
+    <div class="benefit">
+      <div class="benefit-dot"></div>
+      <div class="benefit-text">
+        Serve your customers better
+        <span>Offer them protection they need, right from where they already trust you.</span>
+      </div>
+    </div>
+    <div class="benefit">
+      <div class="benefit-dot"></div>
+      <div class="benefit-text">
+        Get registered and Start Selling
+        <span>Bring your</span>
+          <span>-->Ghana Card</span>
+          <span>-->Educational Certificate</span>
+          <span>-->GHC 104 </span>
+        <span>then fill out the registration form to be registered and Start Selling!!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- EVENT DETAILS -->
+  <div class="event-strip">
+    <div class="event-item">
+      <span class="event-label">Date</span>
+      <span class="event-value">Sunday<br/>5th July 2026</span>
+    </div>
+    <div class="event-sep"></div>
+    <div class="event-item">
+      <span class="event-label">Time</span>
+      <span class="event-value">10:00 AM - 4:00 PM</span>
+    </div>
+    <div class="event-sep"></div>
+    <div class="event-item">
+      <span class="event-label">Venue</span>
+      <span class="event-value">Advantage Place<br/>Ridge, Accra</span>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <p class="cta-heading">Attendance is free. Book your Seat NOW!!.</p>
+    <p class="cta-sub">Use the link we will share or the button below to fill out a short form and secure your spot.</p>
+    <!-- EDIT: Replace href below with your actual Google Form URL before sharing -->
+    <a class="cta-btn" href="https://forms.gle/VsJhy3ucFgEMu4ND6" target="_blank">Click Here to Sign Up</a>
+    <p class="cta-note">Refreshments will be provided.</p>
+  </div>
+
+  <div class="bottom-bar"></div>
+
+</div>
+
+</body>
+</html>
